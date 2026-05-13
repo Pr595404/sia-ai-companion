@@ -1,33 +1,35 @@
-import * as faceapi from '@vladmandic/face-api';
+SIA — Neural Link v3 (Personal AI Assistant) 🤖✨
+SIA is a sophisticated, executive-grade AI companion designed with a premium, cinematic interface. Moving beyond standard chat interfaces, SIA acts as a strategic partner with long-term memory synchronization, biometric-style security, and a multi-modal "Neural Core."
 
-const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+🌌 Key Architecture
+Neural Core Engine: A specialized processing unit (NeuralCore.tsx) that manages "mood" states (Calm, Thinking, Excited) and visual resonance through custom audio-vibe animations.
 
-let isLoaded = false;
+Cognitive Vault (Memory): A dedicated system for long-term memory synchronization and identity matrix management, allowing SIA to evolve based on user interactions.
 
-export const loadFaceModels = async () => {
-  if (isLoaded) return;
-  
-  await Promise.all([
-    faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
-    faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
-    faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
-  ]);
-  
-  isLoaded = true;
-};
+Biometric Security: Integrated BiometricAuth layer to ensure secure, authorized access to the neural uplink.
 
-export const getFaceDescriptor = async (videoElement: HTMLVideoElement) => {
-  const detection = await faceapi
-    .detectSingleFace(videoElement, new faceapi.TinyFaceDetectorOptions())
-    .withFaceLandmarks()
-    .withFaceDescriptor();
-    
-  return detection ? detection.descriptor : null;
-};
+Intelligence Dashboard: A real-time diagnostic suite using Recharts to visualize neural activity, system entropy, and sentiment profiles.
 
-export const compareFaces = (descriptor1: Float32Array, descriptor2: Float32Array) => {
-  const distance = faceapi.euclideanDistance(descriptor1, descriptor2);
-  // Threshold for face match (usually 0.6 for SsdMobilenetv1, might need tuning for TinyFaceDetector)
-  return distance < 0.5; 
-};
+🛠️ Technical Deep-Dive
+Frontend: Built with React and TypeScript for robust, type-safe development.
+
+Styling: Utilizes Tailwind CSS with a custom "Deep Space" glassmorphism theme and advanced CSS animations for a "living" UI.
+
+AI Engine: Powered by Google Gemini 3 Flash, featuring custom system instructions for an "Enigmatic & Strategic" personality.
+
+Automation: Equipped with specialized tools for searching locations (Google Maps API), sending emails, and creating professional video scripts.
+🚀 Launch Protocol
+Clone the Uplink:
+
+1 Bash
+git clone https://github.com/Pr595404/sia-ai-companion.git
+Synchronize Dependencies:
+
+2 Bash
+npm install
+Initialize SIA:
+
+3 Bash
+npm start
+💡 The Vision
+SIA is the first major milestone in my 24-month roadmap to becoming a Full-Stack AI Founder. It demonstrates my ability to merge advanced scientific concepts (like neural evolution) with professional software engineering practices.
