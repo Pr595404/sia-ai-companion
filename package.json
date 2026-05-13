@@ -1,0 +1,143 @@
+import React, { memo } from 'react';
+import { motion } from 'motion/react';
+import { 
+  Sun, 
+  Moon, 
+  Database, 
+  TrendingUp, 
+  Volume2, 
+  VolumeX, 
+  Unlock, 
+  Zap,
+  Briefcase,
+  Heart
+} from 'lucide-react';
+import NeuralCore from '../NeuralCore';
+import { WorkMode, WORK_MODES, SiaMood } from '../../types';
+
+interface HeaderProps {
+  mode: WorkMode;
+  setMode: (mode: WorkMode) => void;
+  theme: 'dark' | 'light';
+  setTheme: (theme: 'dark' | 'light') => void;
+  isVoiceEnabled: boolean;
+  toggleVoice: () => void;
+  isFocusMode: boolean;
+  setIsFocusMode: (val: boolean) => void;
+  setShowDashboard: (val: boolean) => void;
+  setIsMemoryOpen: (val: boolean) => void;
+  setIsLocked: (val: boolean) => void;
+  isSpeaking: boolean;
+  isLoading: boolean;
+  siaMood: SiaMood;
+  updateInteraction: () => void;
+  setSiaMood: (mood: SiaMood) => void;
+}
+
+const Header = ({
+  mode,
+  setMode,
+  theme,
+  setTheme,
+  isVoiceEnabled,
+  toggleVoice,
+  isFocusMode,
+  setIsFocusMode,
+  setShowDashboard,
+  setIsMemoryOpen,
+  setIsLocked,
+  isSpeaking,
+  isLoading,
+  siaMood,
+  updateInteraction,
+  setSiaMood,
+}: HeaderProps) => {
+  return (
+    <header className="flex items-center justify-between mb-10">
+      <div className="flex items-center gap-6">
+        <div className="lg:hidden w-16 h-16 rounded-3xl overflow-hidden border border-[var(--sia-border)] neon-border bg-[var(--sia-bg-main)]">
+          <div className="w-full h-full">
+            <NeuralCore isSpeaking={isSpeaking} isLoading={isLoading} mood={siaMood} />
+          </div>
+        </div>
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <h1 className="text-3xl font-serif text-[var(--sia-text-main)] tracking-tight">Sia <span className="text-sia-accent font-sans text-sm font-bold opacity-50 tracking-[0.3em] ml-2">OS v3</span></h1>
+            <div className="px-2 py-0.5 rounded-full bg-sia-accent/10 border border-sia-accent/20 text-[8px] font-bold text-sia-accent uppercase tracking-tighter">Enterprise</div>
+            {isFocusMode && (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-sia-neon/10 border border-sia-neon/20 text-[8px] font-bold text-sia-neon uppercase tracking-tighter"
+              >
+                <Zap size={10} /> Focus Active
+              </motion.div>
+            )}
+          </div>
+          <div className="flex gap-2 overflow-x-auto no-scrollbar max-w-[280px] md:max-w-xl pb-2 relative">
+            {mode === 'friendly' && (
+              <motion.div 
+                layoutId="friendly-glow-header"
+                className="absolute inset-0 bg-pink-500/5 blur-3xl rounded-full"
+              />
+            )}
+            {(['assistant', 'friendly', 'focus'] as WorkMode[]).map((m) => (
+              <button
+                key={m}
+                onClick={() => {
+                  setMode(m);
+                  if (m === 'focus') setIsFocusMode(true);
+                  else setIsFocusMode(false);
+                  if (m === 'friendly') setSiaMood('supportive');
+                  updateInteraction();
+                }}
+                className={`flex items-center gap-3 text-[10px] px-6 py-2.5 rounded-full border transition-all whitespace-nowrap font-bold uppercase tracking-widest ${
+                  mode === m ? 'bg-sia-accent border-sia-accent text-white shadow-[0_10px_30px_rgba(168,85,247,0.3)] scale-[1.05]' : 'border-white/5 bg-white/5 text-[var(--sia-text-muted)] hover:bg-white/10 hover:border-white/10'
+                }`}
+              >
+                {m === 'assistant' && <Briefcase size={14} />}
+                {m === 'friendly' && <Heart size={14} className={mode === m ? 'fill-current' : ''} />}
+                {m === 'focus' && <Zap size={14} />}
+                {WORK_MODES[m].label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="flex gap-3">
+        <button 
+          onClick={() => setShowDashboard(true)} 
+          className="p-3 rounded-2xl bg-[var(--sia-border)] text-[var(--sia-text-muted)] hover:text-sia-accent transition-all border border-[var(--sia-border)]"
+        >
+          <TrendingUp size={22} />
+        </button>
+        <button 
+          onClick={() => setIsMemoryOpen(true)} 
+          className="p-3 rounded-2xl bg-[var(--sia-border)] text-[var(--sia-text-muted)] hover:text-sia-accent transition-all border border-[var(--sia-border)]"
+        >
+          <Database size={22} />
+        </button>
+        <button 
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          className="p-3 rounded-2xl bg-[var(--sia-border)] text-[var(--sia-text-muted)] hover:text-sia-accent transition-all border border-[var(--sia-border)]"
+        >
+          {theme === 'dark' ? <Sun size={22} /> : <Moon size={22} />}
+        </button>
+        <button 
+          onClick={toggleVoice} 
+          className={`p-3 rounded-2xl transition-all ${isVoiceEnabled ? 'text-sia-accent bg-sia-accent/10 border border-sia-accent/20' : 'text-[var(--sia-text-muted)] bg-[var(--sia-border)]'}`}
+        >
+          {isVoiceEnabled ? <Volume2 size={22} /> : <VolumeX size={22} />}
+        </button>
+        <button 
+          onClick={() => setIsLocked(true)} 
+          className="p-3 rounded-2xl bg-[var(--sia-border)] text-[var(--sia-text-muted)] hover:text-[var(--sia-text-main)] border border-[var(--sia-border)]"
+        >
+          <Unlock size={22} />
+        </button>
+      </div>
+    </header>
+  );
+};
+
+export default memo(Header);
